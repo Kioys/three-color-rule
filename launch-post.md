@@ -24,6 +24,7 @@ What it does:
 - It has limits you can check: one spark-filled element per screen, WCAG AA contrast computed only when the color values are known, no fourth color.
 - Two modes. Create builds a new page with the colors as tokens in `:root`. Audit reads an existing page and lists, with file and line, where the spark is missing, where there is too much of it, and which colors have no job.
 - If your project already has a palette, it gives roles to your colors. It does not replace them.
+- If you have no colors, it picks from 50 ready palettes grouped by what the page is for (clean product, dark and technical, food, money and trust, bold and acid, and so on). You can ask for a mood, like "ash black with an acid touch". Every palette was checked by script for contrast.
 
 It comes with a small Node script with no dependencies that lists the colors a page really uses and computes contrast.
 

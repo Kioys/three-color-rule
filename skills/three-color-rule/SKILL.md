@@ -1,6 +1,6 @@
 ---
 name: three-color-rule
-description: Give a web page three color roles with one job each (base, brand, spark) and keep the spark for the single action the visitor should take. Use when building a new page, landing or app screen and nobody has chosen colors, when a page looks flat, grey or noisy with color, or when asked to audit or check a page's palette, accent color, call-to-action color or text contrast. Works in two modes, create and audit. It only decides color. It is not a general design skill.
+description: Give a web page three color roles with one job each (base, brand, spark) and keep the spark for the single action the visitor should take. Use when building a new page, landing or app screen and nobody has chosen colors, when a page looks flat, grey or noisy with color, or when asked to audit or check a page's palette, accent color, call-to-action color or text contrast. Works in two modes, create and audit, and ships 50 ready palettes grouped by purpose for projects with no colors yet. It only decides color. It is not a general design skill.
 ---
 
 # Three-color rule
@@ -43,13 +43,13 @@ node <this-skill-folder>/scripts/colors.mjs --info <color>...
 - The first form lists color tokens, every distinct color grouped by hue family with file and line, contrast ratios, Tailwind color classes, and what it could not resolve. Add `--all` to see every location.
 - `--uses` takes the page's own token names, with their dashes, or hex values: `--uses --spark --spark-text` or `--uses "#e7a52e"`. It lists CSS rules, not elements.
 - `--contrast` takes hex values in pairs. `--info` prints lightness, chroma and hue (L, C, H) of hex values, and the hue distance when you give two. Both work before any file exists.
-- In audit mode, scan the page. In create mode the page does not exist yet: scan the project folder the page will live in (styles, theme files, sibling pages) to see if there is a palette to respect. If the script says there is nothing to scan, you are in case 1.
+- In audit mode, scan the page. In create mode the page does not exist yet: scan the project folder the page will live in (styles, theme files, sibling pages) to see if there is a palette to respect. If that folder does not exist or the script says there is nothing to scan, you are in case 1.
 - Hue numbers are OKLCH hue. The family grouping is a hint, and so is the "used Nx" count, which counts CSS declarations. A very dark or very pale shade of the brand or spark can show up under Neutrals: it still belongs to its role. Roles are your decision.
 - If Node is not available, find colors with search, compute contrast with the formula at the end, and mark those ratios "computed by hand".
 
 Then decide which case you are in:
 
-1. **No colors yet** (new project, or only black and white). You choose the three colors. See "Choosing colors".
+1. **No colors yet** (new project, or only black and white). You choose the three colors, starting from the ready palettes in `palettes.md`. See "Choosing colors".
 2. **The project already has a palette or design system** (tokens, a Tailwind theme, a UI kit, brand guidelines, a logo). Keep it. Do not replace or rename its colors. Give roles to what exists. Only when no existing color can do a job, propose one new color for that job, pick it with "Choosing colors", give its hex value, compute its contrast, and say clearly that it is new.
 3. **The colors live somewhere you cannot read** (a remote theme, a CMS setting, a UI library's defaults, Tailwind's default palette, values set by JavaScript). Name each value you could not resolve and where it is referenced. Do not invent hex values and do not compute contrast for them. You can still check roles and counts by name ("`bg-amber-500` is on 7 elements").
 
@@ -102,6 +102,14 @@ If the page has a dark theme, each theme gets the same three roles and is checke
 
 Use this in case 1, and in case 2 for the one color you add.
 
+**Start from a ready palette.** `palettes.md`, next to this file, has 50 palettes in 10 groups (warm paper, clean product, dark and technical, nature, food, money and trust, playful, luxury, bold and acid, care and community). Each is a base, a brand and a spark, checked for contrast and hue distance. The spark is checked as a button fill, not as a text color.
+
+- In case 1, read `palettes.md`, pick the row whose "Good for" matches what the page is for, and use its values as they are. Pick by purpose, not by taste. Say which palette you picked, by name, and name one alternative, the second-best fit from another group, so the user can switch with one word. When no "Good for" matches exactly, take the nearest kind of business or the nearest mood and say it was the nearest.
+- If the user describes a mood or colors ("dark with an acid touch", "something for a bakery"), pick the closest row. If they name exact colors, use theirs and only borrow the missing roles.
+- If the user has a logo or one fixed color, still pick the row by purpose first. Replace its brand with their color and recheck the pairs and the hue distance with the script. If the row's spark is now less than 90 degrees from their color, or no row fits by purpose, use the row whose brand hue is nearest to their color instead. The alternative you offer keeps their color too.
+- In case 2, do not replace the project's palette with one of these. Use the file only as a source for the one missing color.
+- Build your own with the three rules below only when no row fits.
+
 - **Base:** an off-white or a near-black. Aim for ink text at 7:1 or better (the limit is still 4.5:1). Make surface, muted and line from the same hue.
 - **Brand:** take it from the logo or product if there is one. Otherwise one hue, dark enough that white text on it passes 4.5:1.
 - **Spark:** a different hue from the brand, at least 90 degrees away in hue, and lighter or more saturated (higher L or C). Check both with `--info <brand> <spark>` before you write anything. Keep it away from the page's status colors: do not use a red that reads as "error", and if the page shows errors next to a button, check the two do not look alike.
@@ -144,7 +152,7 @@ Use when the user wants a new page or screen.
 
 ```
 Primary action: <action> (<file>:<line> of each place it appears) [answered by user | ASSUMED - tell me if it is another one]
-Colors: base <hex, hex>, brand <hex>, spark <hex> - one reason each; say "from your palette" or "new"
+Colors: base <hex, hex>, brand <hex>, spark <hex> - one reason each; say "from your palette", "ready palette <name>, alternative <name>" or "new"
 Spark is on: <element> (<file>:<line>) for each screen that has spark; name the screen convention you used
 Contrast: <table of text pairs and meaningful non-text parts, with ratio and pass/fail>
 Invented content to replace: <names, prices, dates, links>

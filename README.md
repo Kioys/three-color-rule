@@ -36,6 +36,16 @@ If your project already has a palette or a design system, the skill gives roles 
 
 It only does color. It is not a general design skill.
 
+## 50 ready palettes
+
+When a project has no colors yet, the skill does not make them up from nothing. It picks from [50 palettes](skills/three-color-rule/palettes.md) in 10 groups, by what the page is for: warm paper, clean product, dark and technical, nature and wellness, food, money and trust, playful, luxury, bold and acid, care and community. You can also just ask: "dark, ash black with an acid touch" gets you *Ash and Acid* (ash black, blue, acid green).
+
+![Fifty small page mock-ups, one per palette, grouped by purpose](assets/palettes.png)
+
+Every palette is a base, a brand and a spark, and every one was checked by a script ([tools/build-palettes.mjs](tools/build-palettes.mjs)): ink on background at 7:1 or more, text on the brand and on the spark at 4.5:1 or more, brand and spark at least 90 degrees of hue apart, no spark that reads as an error red. Open [demo/palettes.html](demo/palettes.html) in a browser to see them all.
+
+The groups follow common conventions (blue for trust, green for health, warm tones for food, dark neutrals and gold for luxury). They are starting points checked for contrast. They were not tested with real visitors, and a convention is not a guarantee.
+
 ## Install
 
 Copy the `skills/three-color-rule` folder into your Claude Code skills folder.
