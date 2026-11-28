@@ -1,6 +1,6 @@
 ---
 name: three-color-rule
-description: Give a web page three color roles with one job each (base, brand, spark) and keep the spark for the single action the visitor should take. Use when building a new page, landing or app screen and nobody has chosen colors, when a page looks flat, grey or noisy with color, or when asked to audit or check a page's palette, accent color, call-to-action color or text contrast. Works in two modes, create and audit, and ships 50 ready palettes grouped by purpose for projects with no colors yet. It only decides color. It is not a general design skill.
+description: Give a web page three color roles with one job each (base, brand, spark) and keep the spark for the single action the visitor should take. Use when building a new page, landing or app screen and nobody has chosen colors, when a page looks flat, grey or noisy with color, or when asked to audit or check a page's palette, accent color, call-to-action color or text contrast. Works in two modes, create and audit, and ships 100 script-checked palettes for projects with no colors yet. It only decides color. It is not a general design skill.
 ---
 
 # Three-color rule
@@ -13,7 +13,9 @@ A page needs three colors, and each one has a job.
 | **Brand** | Say whose page this is | Logo, links, headings or one band |
 | **Spark** | Point at the one thing that matters | The primary action. Almost nowhere else |
 
-Pages built without this usually end up with base and brand only. Everything is correct and nothing stands out. The spark tells the eye where to go, and it only works if it is rare.
+Pages built without this usually end up with base and brand only. Everything is correct and nothing stands out. The spark makes the main action easy to find, and it only works if it is rare.
+
+What this rests on: in lab studies a uniquely colored item is found fast, and each extra item in that color makes it slower to find. Nothing shows that it raises clicks or sales. Never tell the user that it will. Say "easier to find", not "converts better".
 
 This skill has opinions about color only. In audit mode, touch nothing but color. In create mode you do write the whole page, but keep layout, type and copy plain, and say which content you invented.
 
@@ -66,6 +68,11 @@ Go in this order:
 
 **L1. Three roles.** Every color on the page belongs to base, brand or spark. Shades of one hue count as the same color (a hover shade, a darker spark for text, a dark brand band).
 
+**L1b. Brand and spark are told apart by more than hue.** About 1 man in 12 confuses red and green, so hue alone is not enough.
+- The brand color and the spark color have a contrast ratio of at least **3:1 with each other**. Check with `--contrast <brand> <spark>`.
+- The primary action is also the **only filled button** on its screen. Other buttons are outlined or plain text, and the brand never fills a button next to it.
+- If an existing palette cannot reach 3:1 between brand and spark, do not change the palette for that. Report it as `weak-pair` and make sure the filled-button cue is there. With that cue in place the page still passes: the finding stays in the report and needs no fix.
+
 **L2. No fourth color.** Outside the three roles only these are allowed:
 - neutrals derived from the base (surface, muted, line, shadow);
 - status colors (error, success, warning), used only to show a status, never as decoration;
@@ -73,13 +80,14 @@ Go in this order:
 
 Browser defaults count too: an unstyled link is blue, then purple. Give links a role color.
 
-**L3. Spark budget.** Code cannot see a viewport, so use this counting convention and say you used it: the top of the page (header plus hero) is one screen, each following section is one screen, the footer belongs to the last one.
+**L3. Spark budget.** The numbers below are a working convention, chosen so they can be counted. Research shows fewer is better and gives no exact maximum. Code cannot see a viewport, so use this counting convention and say you used it: the top of the page (header plus hero) is one screen, each following section is one screen, the footer belongs to the last one.
 - Count rendered elements in the markup, not CSS rules. One rule can color ten elements.
 - Every shade of the spark hue counts, except the ink color used for text on top of a spark fill.
 - At most **one spark-filled element per screen**, and it is the primary action or leads to it.
 - At most **two small spark marks per screen**: a highlight or underline on a word, one word or number in a spark shade, a dot, a line up to 4px thick, an icon up to 24px.
 - The primary action is spark-filled on the first screen, and again on every later screen that repeats it. When the same action shows twice on one screen (navigation and hero), the one in the page body gets the spark and the one in the navigation gets the brand color or an outline.
 - No spark on sentences, on secondary links or buttons, or as a section background.
+- The primary action sits in the flow of the content and looks like a button. A colored box set apart from the content, a strip across the top or a block in a side rail reads as an advertisement, and people skip those. Report it as `misplaced-spark`.
 - A screen with no primary action may have zero spark. That is correct.
 - Hover, focus and text-selection styles do not count toward the budget. They still must pass L4.
 
@@ -102,9 +110,11 @@ If the page has a dark theme, each theme gets the same three roles and is checke
 
 Use this in case 1, and in case 2 for the one color you add.
 
-**Start from a ready palette.** `palettes.md`, next to this file, has 50 palettes in 10 groups (warm paper, clean product, dark and technical, nature, food, money and trust, playful, luxury, bold and acid, care and community). Each is a base, a brand and a spark, checked for contrast and hue distance. The spark is checked as a button fill, not as a text color.
+**Start from a ready palette.** `palettes.md`, next to this file, has 100 palettes in 19 groups. Some groups are by kind of business (clean product, food, money and trust, care and community), some by look (warm paper, dark and technical, bold and acid, luxury), and some by source (published themes and design systems, colorblind-safe sets, print inks, safety standards, enhanced contrast). Each is a base, a brand and a spark. Every one is checked by script: text contrast, brand against spark at 3:1, and brand against spark under simulated color blindness. The spark is checked as a button fill, not as a text color.
 
-- In case 1, read `palettes.md`, pick the row whose "Good for" matches what the page is for, and use its values as they are. Pick by purpose, not by taste. Say which palette you picked, by name, and name one alternative, the second-best fit from another group, so the user can switch with one word. When no "Good for" matches exactly, take the nearest kind of business or the nearest mood and say it was the nearest.
+The file is long. Read the group headings first, then only the groups that could fit. Each group has a "Basis" line that says how strong its grounding is. Tell the user what the Basis line says, in one sentence, whatever its strength. "Strong" describes where the values or the guidance come from, not a tested hue choice. When the group is marked weak, say it is a convention, not a finding.
+
+- In case 1, read `palettes.md`, pick the row whose "Good for" matches what the page is for, and use its values as they are. Pick by purpose, not by taste. Say which palette you picked, by name, and name one alternative, the second-best fit, so the user can switch with one word. Take it from another group when one fits, and from the same group when that is the better match. If the audience has a reading need (many older readers, a public service, poor screens), prefer the "Enhanced contrast" group or offer it as the alternative. When no "Good for" matches exactly, take the nearest kind of business or the nearest mood and say it was the nearest.
 - If the user describes a mood or colors ("dark with an acid touch", "something for a bakery"), pick the closest row. If they name exact colors, use theirs and only borrow the missing roles.
 - If the user has a logo or one fixed color, still pick the row by purpose first. Replace its brand with their color and recheck the pairs and the hue distance with the script. If the row's spark is now less than 90 degrees from their color, or no row fits by purpose, use the row whose brand hue is nearest to their color instead. The alternative you offer keeps their color too.
 - In case 2, do not replace the project's palette with one of these. Use the file only as a source for the one missing color.
@@ -112,7 +122,7 @@ Use this in case 1, and in case 2 for the one color you add.
 
 - **Base:** an off-white or a near-black. Aim for ink text at 7:1 or better (the limit is still 4.5:1). Make surface, muted and line from the same hue.
 - **Brand:** take it from the logo or product if there is one. Otherwise one hue, dark enough that white text on it passes 4.5:1.
-- **Spark:** a different hue from the brand, at least 90 degrees away in hue, and lighter or more saturated (higher L or C). Check both with `--info <brand> <spark>` before you write anything. Keep it away from the page's status colors: do not use a red that reads as "error", and if the page shows errors next to a button, check the two do not look alike.
+- **Spark:** a different hue from the brand, at least 90 degrees away in hue, lighter or more saturated (higher L or C), and at least 3:1 in contrast against the brand. Check with `--info <brand> <spark>` and `--contrast <brand> <spark>` before you write anything. Choose it for how it stands out from what is around it. No hue is "the best button color". On a dark theme only yellow, lime, mint and cyan stay vivid at the lightness this needs. Keep it away from the page's status colors: do not use a red that reads as "error", and if the page shows errors next to a button, check the two do not look alike.
 
 State the hex values and one reason for each. Check the text pairs with one `--contrast` call before you write the page, and again with the script after.
 
@@ -151,7 +161,7 @@ Use when the user wants a new page or screen.
 5. Reply with this report:
 
 ```
-Primary action: <action> (<file>:<line> of each place it appears) [answered by user | ASSUMED - tell me if it is another one]
+Primary action: <action> (<file>:<line> of each place it appears) [answered by user | taken from the request | ASSUMED - tell me if it is another one]
 Colors: base <hex, hex>, brand <hex>, spark <hex> - one reason each; say "from your palette", "ready palette <name>, alternative <name>" or "new"
 Spark is on: <element> (<file>:<line>) for each screen that has spark; name the screen convention you used
 Contrast: <table of text pairs and meaningful non-text parts, with ratio and pass/fail>
@@ -171,7 +181,7 @@ Use when the page exists. **Report only. Change nothing unless the user asks.**
 ```
 # Three-color audit: <page>
 
-Primary action: <action> (<file>:<line> of each place it appears) [answered by user | ASSUMED - tell me if it is another one]
+Primary action: <action> (<file>:<line> of each place it appears) [answered by user | taken from the request | ASSUMED - tell me if it is another one]
 Base:  <tokens or colors>
 Brand: <tokens or colors>
 Spark: <tokens or colors, or "none">
@@ -195,8 +205,9 @@ Tags:
 - `missing-spark`: the page has no spark, or a screen shows the primary action without it.
 - `misplaced-spark`: there is a spark, but it is on something other than the primary action.
 - `spark-overuse`: more than the budget on one screen.
-- `extra-color`: a fourth color (L2).
+- `extra-color`: a fourth color (L2), including a browser default such as an unstyled link or a default focus ring.
 - `no-job`: unused token, or a color or role with no job (L5).
+- `weak-pair`: brand and spark are under 3:1 against each other, or the primary action is not the only filled button on its screen (L1b).
 - `contrast`: an L4 failure with known values.
 - `unresolved`: a value you could not read.
 
@@ -214,6 +225,7 @@ Rules for the report:
 - Do not invent a value for a color you could not resolve.
 - Do not report a contrast failure from an assumed background without checking it.
 - Do not use the spark to decorate. If two things on a screen are sparked, neither is.
+- Do not promise results. This makes the action easier to find. Whether more people take it can only be learned by testing on the real page.
 - Do not redesign.
 
 ## Contrast by hand (only without the script)

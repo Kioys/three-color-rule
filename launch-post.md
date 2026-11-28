@@ -24,9 +24,11 @@ What it does:
 - It has limits you can check: one spark-filled element per screen, WCAG AA contrast computed only when the color values are known, no fourth color.
 - Two modes. Create builds a new page with the colors as tokens in `:root`. Audit reads an existing page and lists, with file and line, where the spark is missing, where there is too much of it, and which colors have no job.
 - If your project already has a palette, it gives roles to your colors. It does not replace them.
-- If you have no colors, it picks from 50 ready palettes grouped by what the page is for (clean product, dark and technical, food, money and trust, bold and acid, and so on). You can ask for a mood, like "ash black with an acid touch". Every palette was checked by script for contrast.
+- If you have no colors, it picks from 100 ready palettes. You can ask for a mood, like "ash black with an acid touch". A script checks every one: text contrast, and that the brand color and the button color stay apart, also under simulated color blindness.
 
 It comes with a small Node script with no dependencies that lists the colors a page really uses and computes contrast.
+
+I also checked the research before writing this, and I will not oversell it. In lab studies a uniquely colored item is easier to find. Nothing shows it makes more people click, so the skill does not claim that. And "one color for one action" is not a new idea: taste-skill, better-colors and ui-ux-pro-max all say it. What I could not find elsewhere is brand and action color kept as two separate roles and checked against each other. The repo has the full review and the comparison.
 
 Limits, so you know before you install: it only does color. It reads code and does not render the page, so "one per screen" is a counting convention, not a measurement. It cannot read Tailwind's default palette or a remote theme, and it says so when that happens. I tested it on my own landing page and on one demo page. That is all the testing it has.
 
