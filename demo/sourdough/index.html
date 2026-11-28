@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Weekend Sourdough Class</title>
+<style>
+:root {
+  /* base: background, text and their neutrals */
+  --base-bg: #faf6ee;
+  --base-surface: #f1eadc;
+  --base-ink: #2a211a;
+  --base-muted: #6b5d50;
+  --base-line: #dcd2c0;
+  /* brand: identity */
+  --brand: #1f4d4a;
+  --brand-hover: #163836;
+  --brand-ink: #faf6ee;   /* text on top of brand */
+  /* spark: the primary action */
+  --spark: #f0a830;
+  --spark-hover: #f7bd58;
+  --spark-ink: #2a211a;   /* text on top of spark */
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--base-bg);
+  color: var(--base-ink);
+  font: 1rem/1.6 Georgia, "Times New Roman", serif;
+}
+.wrap { max-width: 44rem; margin: 0 auto; padding: 0 1.25rem; }
+h1, h2, h3 { color: var(--brand); line-height: 1.2; margin: 0 0 0.75rem; }
+h1 { font-size: 2.5rem; }
+h2 { font-size: 1.75rem; }
+h3 { font-size: 1.125rem; }
+p { margin: 0 0 1rem; }
+a { color: var(--brand); }
+a:hover { color: var(--brand-hover); }
+a:focus-visible { outline: 3px solid var(--brand); outline-offset: 3px; }
+
+.top { display: flex; justify-content: space-between; align-items: center; padding: 1.25rem 0; }
+.logo { color: var(--brand); font-weight: 700; font-size: 1.25rem; text-decoration: none; }
+.nav-book {
+  color: var(--brand);
+  border: 2px solid var(--brand);
+  border-radius: 0.375rem;
+  padding: 0.375rem 0.875rem;
+  text-decoration: none;
+}
+.nav-book:hover { background: var(--brand); color: var(--brand-ink); }
+
+.hero { padding: 3rem 0 4rem; }
+.lead { font-size: 1.25rem; max-width: 34rem; }
+.muted { color: var(--base-muted); font-size: 0.9375rem; }
+.book {
+  display: inline-block;
+  background: var(--spark);
+  color: var(--spark-ink);
+  font-weight: 700;
+  font-size: 1.125rem;
+  padding: 0.875rem 1.75rem;
+  border-radius: 0.375rem;
+  text-decoration: none;
+  margin: 0.5rem 0 1rem;
+}
+.book:hover { background: var(--spark-hover); color: var(--spark-ink); }
+
+.day { background: var(--base-surface); border-top: 1px solid var(--base-line); border-bottom: 1px solid var(--base-line); padding: 3rem 0; }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 1.5rem; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); }
+
+.bring { background: var(--brand); color: var(--brand-ink); padding: 3rem 0; }
+.bring h2 { color: var(--brand-ink); }
+.bring ul { margin: 0; padding-left: 1.25rem; }
+
+.next { padding: 3rem 0; }
+.facts { margin: 0 0 1rem; padding: 0; }
+.facts div { display: flex; gap: 1rem; padding: 0.5rem 0; border-bottom: 1px solid var(--base-line); }
+.facts dt { width: 6rem; color: var(--base-muted); }
+.facts dd { margin: 0; }
+
+footer { border-top: 1px solid var(--base-line); padding: 1.5rem 0 2.5rem; }
+</style>
+</head>
+<body>
+
+<header class="wrap top">
+  <a class="logo" href="#top">Crumb &amp; Crust</a>
+  <a class="nav-book" href="#book">Book</a>
+</header>
+
+<main id="top">
+  <section class="wrap hero">
+    <h1>Bake your first sourdough loaf this weekend</h1>
+    <p class="lead">A hands-on Saturday class for complete beginners. You mix, fold, shape and bake your own loaf, and go home with a live starter.</p>
+    <a class="book" href="mailto:hello@example.com?subject=Sourdough%20class%20booking">Book a seat</a>
+    <p class="muted">Saturday 12 December, 10:00 to 15:00. 8 seats per class. $95 per person.</p>
+  </section>
+
+  <section class="day">
+    <div class="wrap">
+      <h2>What the day looks like</h2>
+      <ol class="steps">
+        <li>
+          <h3>Morning: mix and fold</h3>
+          <p>Feed a starter, mix your dough and learn the stretch-and-fold by feel.</p>
+        </li>
+        <li>
+          <h3>Midday: shape</h3>
+          <p>Lunch while the dough rests, then shaping and scoring practice.</p>
+        </li>
+        <li>
+          <h3>Afternoon: bake</h3>
+          <p>Bake in a cast-iron pot, and learn how to repeat it in a home oven.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="bring">
+    <div class="wrap">
+      <h2>What you take home</h2>
+      <ul>
+        <li>Your own baked loaf</li>
+        <li>A jar of live starter and feeding instructions</li>
+        <li>A printed recipe and a week-long baking schedule</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="wrap next" id="book">
+    <h2>Next class</h2>
+    <dl class="facts">
+      <div><dt>When</dt><dd>Saturday 12 December, 10:00 to 15:00</dd></div>
+      <div><dt>Where</dt><dd>12 Mill Lane, the kitchen behind the bakery</dd></div>
+      <div><dt>Price</dt><dd>$95, flour, lunch and starter included</dd></div>
+    </dl>
+    <a class="book" href="mailto:hello@example.com?subject=Sourdough%20class%20booking">Book a seat</a>
+    <p class="muted">Questions first? Write to <a href="mailto:hello@example.com">hello@example.com</a>.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p class="muted">Crumb &amp; Crust, weekend sourdough classes. Taught by Sam.</p>
+</footer>
+
+</body>
+</html>

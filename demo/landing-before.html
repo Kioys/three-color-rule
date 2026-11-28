@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LaunchDesk - Claude Code skills for client website work</title>
+<meta name="description" content="Eight Claude Code skills for freelancers and small agencies: scope, quote, QA, launch, hand over and handle change requests on client website projects.">
+<style>
+  :root {
+    --bg: #fbfaf7; --surface: #ffffff; --text: #1c1b19; --muted: #5d5a54;
+    --line: #e4e0d8; --accent: #1f5f4a; --accent-text: #ffffff; --code-bg: #f1eee8;
+    --hold: #a23b2a; --ship: #1f5f4a;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #151614; --surface: #1d1f1c; --text: #ecebe6; --muted: #a5a39c;
+      --line: #30332e; --accent: #7fd1b2; --accent-text: #10201a; --code-bg: #232622;
+      --hold: #f0907e; --ship: #7fd1b2;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--text);
+    font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  .wrap { max-width: 880px; margin: 0 auto; padding: 0 20px; }
+  header { padding: 28px 0 0; }
+  .brand { font-weight: 700; letter-spacing: -0.01em; }
+  .hero { padding: 56px 0 40px; }
+  h1 { font-size: clamp(2rem, 5.2vw, 3.1rem); line-height: 1.12; letter-spacing: -0.025em; margin: 0 0 18px; text-wrap: balance; }
+  h2 { font-size: 1.5rem; letter-spacing: -0.015em; margin: 0 0 16px; }
+  p { margin: 0 0 14px; }
+  .lead { font-size: 1.15rem; color: var(--muted); max-width: 40em; }
+  .cta-row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 20px; margin-top: 26px; }
+  .btn {
+    display: inline-block; background: var(--accent); color: var(--accent-text);
+    padding: 13px 22px; border-radius: 8px; font-weight: 650; text-decoration: none;
+  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:focus-visible, a:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+  .note { color: var(--muted); font-size: 0.95rem; }
+  section { padding: 40px 0; border-top: 1px solid var(--line); }
+  .terminal {
+    background: var(--code-bg); border: 1px solid var(--line); border-radius: 10px;
+    padding: 18px 20px; overflow-x: auto;
+    font: 14px/1.65 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace;
+    white-space: pre; margin: 0;
+  }
+  .hold { color: var(--hold); font-weight: 700; }
+  .dim { color: var(--muted); }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); list-style: none; padding: 0; margin: 0; }
+  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+  .card h3 { margin: 0 0 4px; font: 600 0.95rem/1.4 ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; }
+  .card .when { color: var(--muted); font-size: 0.92rem; margin: 0 0 8px; }
+  .card p:last-child { margin: 0; font-size: 0.98rem; }
+  .steps { padding-left: 1.2em; margin: 0; }
+  .steps li { margin-bottom: 8px; }
+  .price { display: flex; flex-wrap: wrap; gap: 24px 48px; align-items: flex-start; }
+  .amount { font-size: 3rem; font-weight: 750; letter-spacing: -0.03em; line-height: 1; }
+  .price ul { margin: 0; padding-left: 1.2em; }
+  dl { margin: 0; }
+  dt { font-weight: 650; margin-top: 16px; }
+  dd { margin: 4px 0 0; color: var(--muted); }
+  footer { padding: 28px 0 48px; border-top: 1px solid var(--line); color: var(--muted); font-size: 0.92rem; }
+  code { font: 0.92em ui-monospace, "Cascadia Code", Consolas, Menlo, monospace; background: var(--code-bg); padding: 1px 5px; border-radius: 4px; }
+</style>
+</head>
+<body>
+<header class="wrap"><div class="brand">LaunchDesk</div></header>
+
+<main class="wrap">
+  <div class="hero">
+    <h1>The unbilled half of a client website, handled in Claude Code.</h1>
+    <p class="lead">Eight skills for freelancers and small agencies. Scope the brief, quote it, check the site before the client sees it, launch it, hand it over, and answer "one more small change" without working for free.</p>
+    <div class="cta-row">
+      <a class="btn" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk - $49</a>
+      <span class="note">One payment. Unlimited client projects.</span>
+    </div>
+  </div>
+
+  <section aria-labelledby="demo-h">
+    <h2 id="demo-h">Ask "is this ready to send?" and get a verdict</h2>
+    <p>The QA skill ships with a scanner that runs on any project with no setup. This is its real output format:</p>
+<pre class="terminal" tabindex="0" aria-label="Example scanner output"><span class="dim">$ node scan.mjs ./client-site</span>
+Scanned 42 files in ./client-site
+Automated verdict: <span class="hold">HOLD</span>  (blockers: 3, should fix: 4, polish: 1)
+
+BLOCKERS
+  src/pages/about.html:31  Placeholder text
+      &lt;p&gt;Lorem ipsum dolor sit amet, consectetur...&lt;/p&gt;
+  src/lib/payments.js:4  Test payment key
+  src/components/Footer.jsx:18  Example domain or placeholder email
+
+SHOULD FIX
+  src/pages/index.html:12  Image without alt attribute
+  src/components/Nav.jsx:27  Empty link (href="#" or empty)
+  ...</pre>
+    <p class="note">Claude then reviews what a script cannot: forms, navigation, responsive layout, legal pages, secrets.</p>
+  </section>
+
+  <section aria-labelledby="skills-h">
+    <h2 id="skills-h">What is inside</h2>
+    <ul class="grid">
+      <li class="card"><h3>project-intake</h3><p class="when">A new lead sends a brief</p><p>Stated versus inferred requirements, the hidden scope to raise, risks, and the email with your questions.</p></li>
+      <li class="card"><h3>proposal-builder</h3><p class="when">You need to quote</p><p>A two-page proposal with three options and exclusions, plus an internal file showing hours and effective rate.</p></li>
+      <li class="card"><h3>pre-delivery-qa</h3><p class="when">Before the client sees it</p><p>SHIP or HOLD, with file and line for every blocker. Includes the scanner script.</p></li>
+      <li class="card"><h3>launch-checklist</h3><p class="when">Before going live</p><p>A checklist built from your actual project: DNS, email records, redirects, keys, tracking, rollback.</p></li>
+      <li class="card"><h3>performance-audit</h3><p class="when">"The site is slow"</p><p>Fixes ranked by effect per hour, tied to LCP, CLS and INP. No invented scores.</p></li>
+      <li class="card"><h3>accessibility-audit</h3><p class="when">A WCAG 2.2 AA review</p><p>Each barrier with its success criterion, location, who it affects and the corrected code.</p></li>
+      <li class="card"><h3>client-handoff-doc</h3><p class="when">The project ends</p><p>A plain-language document: how to edit things, where everything lives, what renews and when.</p></li>
+      <li class="card"><h3>change-request-triage</h3><p class="when">"One more small thing"</p><p>Bug, in scope or billable, with the scope line that proves it, an estimate, and the reply drafted.</p></li>
+    </ul>
+  </section>
+
+  <section aria-labelledby="how-h">
+    <h2 id="how-h">How it works</h2>
+    <ol class="steps">
+      <li>Download the zip and copy the <code>skills</code> folder into <code>~/.claude/skills</code>. One command, in the README.</li>
+      <li>Open Claude Code in a client project and ask in plain language, or type <code>/pre-delivery-qa</code>.</li>
+      <li>Each skill writes a file you can review and send: an intake, a proposal, a QA report, a checklist, a handoff document.</li>
+    </ol>
+    <p class="note">The skills report first and change nothing unless you ask. They are plain <code>SKILL.md</code> folders you can read and edit.</p>
+  </section>
+
+  <section aria-labelledby="price-h">
+    <h2 id="price-h">Price</h2>
+    <div class="price">
+      <div>
+        <div class="amount">$49</div>
+        <p class="note">one-time, per person or team of up to five</p>
+        <a class="btn" href="https://buy.polar.sh/polar_cl_9MCtEdMXXDYYyL3Kdx677MJ0IDHy7fctkliUw02QYF7">Get LaunchDesk</a>
+      </div>
+      <ul>
+        <li>All eight skills and the scanner script</li>
+        <li>Use on unlimited client projects</li>
+        <li>Updates to this version included</li>
+        <li>14-day refund if it does not help</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-h">
+    <h2 id="faq-h">Questions</h2>
+    <dl>
+      <dt>What do I need?</dt>
+      <dd>Claude Code on any plan. Node 18 or newer is optional and only used by the scanner script.</dd>
+      <dt>Does it work with my stack?</dt>
+      <dd>The skills read whatever is in the project: static HTML, React, Next.js, Astro, Vue, Svelte, WordPress themes, Shopify themes, PHP.</dd>
+      <dt>Are the audits a certification?</dt>
+      <dd>No. They are code reviews that tell you what to fix and where. They do not replace a Lighthouse run, a screen-reader test or legal advice.</dd>
+      <dt>Can I change the skills?</dt>
+      <dd>Yes, for your own use. They are text files. Reselling or sharing them is not allowed.</dd>
+      <dt>Is this made by Anthropic?</dt>
+      <dd>No. LaunchDesk is an independent product and is not affiliated with or endorsed by Anthropic.</dd>
+    </dl>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>LaunchDesk is an independent product. Claude and Claude Code are trademarks of Anthropic.</p>
+</footer>
+</body>
+</html>
