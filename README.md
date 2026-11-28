@@ -1,5 +1,11 @@
 # three-color-rule
 
+[![Live demo](https://img.shields.io/badge/live%20demo-open-1f5f4a)](https://kioys.github.io/three-color-rule/)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+[![GitHub stars](https://img.shields.io/github/stars/Kioys/three-color-rule?style=social)](https://github.com/Kioys/three-color-rule)
+
+**[See it live](https://kioys.github.io/three-color-rule/)**: one page that walks through all 100 palettes.
+
 A free Claude Code skill that gives a web page three colors with one job each, and keeps the third one for the single thing you want visitors to do. It ships 100 palettes in which the brand color and the action color are checked to stay apart, including for color-blind visitors.
 
 | Before | After the skill's fix |
@@ -58,7 +64,7 @@ The groups come from different kinds of sources, and each one says how strong it
 
 Open [demo/palettes.html](demo/palettes.html) in a browser to see them all.
 
-[demo/tour.html](demo/tour.html) is a sample page that walks through all 100 by itself: a new palette every 3 seconds, with a half-second fade between them. The page stays the same and only the nine color tokens change. You can pause it, step with the arrow keys, or open one palette directly with `tour.html?p=11`.
+The [live page](https://kioys.github.io/three-color-rule/) (also in the repo as [index.html](index.html)) walks through all 100 by itself: a new palette every 3 seconds, with a half-second fade between them. The page stays the same and only the nine color tokens change. You can pause it, step with the arrow keys, or open one palette directly with `tour.html?p=11`.
 
 ## What the evidence says
 
