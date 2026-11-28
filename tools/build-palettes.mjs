@@ -154,4 +154,11 @@ ${groups.map((g) => `<h2>${g.name}</h2>\n<p>${g.note}</p>\n<div class="grid">\n$
 </html>
 `;
 fs.writeFileSync(path.join(root, 'demo/palettes.html'), html);
+// ---------- demo/tour.html ----------
+const tourData = all.map((p) => ({ name: p.name, group: p.group, for: p.for, bg: p.bg, surface: p.surface, line: p.line, ink: p.ink, muted: p.muted, brand: p.brand, brandInk: p.brandInk, spark: p.spark, sparkInk: p.sparkInk }));
+const template = fs.readFileSync(path.join(root, 'tools/tour.template.html'), 'utf8');
+if (!template.includes('/*PALETTES*/[]')) { console.error('tour.template.html has no /*PALETTES*/[] marker'); process.exit(1); }
+fs.writeFileSync(path.join(root, 'demo/tour.html'), template.replace('/*PALETTES*/[]', () => JSON.stringify(tourData)));
+
+console.log(`Wrote demo/tour.html (${all.length} palettes, 3s each).`);
 console.log(`${all.length} palettes in ${groups.length} groups pass. Wrote skills/three-color-rule/palettes.md and demo/palettes.html`);

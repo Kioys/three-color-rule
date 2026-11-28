@@ -44,6 +44,8 @@ When a project has no colors yet, the skill does not make them up from nothing. 
 
 Every palette is a base, a brand and a spark, and every one was checked by a script ([tools/build-palettes.mjs](tools/build-palettes.mjs)): ink on background at 7:1 or more, text on the brand and on the spark at 4.5:1 or more, brand and spark at least 90 degrees of hue apart, no spark that reads as an error red. Open [demo/palettes.html](demo/palettes.html) in a browser to see them all.
 
+[demo/tour.html](demo/tour.html) is a sample page that walks through all 50 by itself: a new palette every 3 seconds, with a half-second fade between them. The page stays the same and only the nine color tokens change. You can pause it, step with the arrow keys, or open one palette directly with `tour.html?p=11`.
+
 The groups follow common conventions (blue for trust, green for health, warm tones for food, dark neutrals and gold for luxury). They are starting points checked for contrast. They were not tested with real visitors, and a convention is not a guarantee.
 
 ## Install
