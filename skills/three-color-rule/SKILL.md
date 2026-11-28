@@ -71,6 +71,8 @@ Go in this order:
 - If the guidelines allow that accent on the action and its label passes L4, it is the spark. Use it.
 - If they do not allow it, or the label cannot pass, the page still needs a spark. Look for one the brand already owns before you invent one: read the brand documents, the brand skill if there is one, and other materials in the repo (social templates, video cards, decks). A color the brand already uses somewhere else is the best candidate. Only if there is none, take one from `palettes.md`.
 - Recommend it plainly, with its hex value, where it goes (file and line) and its contrast. Say in one line that it adds a color to the page and that the brand owner decides. Do not bury it as an optional last step.
+- If the brand's own documents already say something about that color (for example "this accent is for video only" or "the primary button is white"), quote the line with its file and line number, and list the documents that would have to change together with the page. Still make the recommendation.
+- In a neutral brand, L1b compares the spark with the brand's accent hue, and the 90 degrees of hue is not required for a color the brand already owns.
 - An official red accent is allowed. The "no red spark" rule is for colors you choose, not for a brand's own red. When red is both identity and error state, report the overlap once, without a fix, and check that errors also carry a non-color cue (an icon or a text message).
 
 ## The limits
@@ -79,7 +81,7 @@ Go in this order:
 
 **L1b. Brand and spark are told apart by more than hue.** About 1 man in 12 confuses red and green, so hue alone is not enough.
 - The brand color and the spark color have a contrast ratio of at least **3:1 with each other**. Check with `--contrast <brand> <spark>`.
-- The primary action is also the **only filled button** on its screen. Other buttons are outlined or plain text, and the brand never fills a button next to it.
+- The primary action is also the **only filled button** on its screen. Other buttons are outlined or plain text, and the brand never fills a button next to it. A pressed toggle or a selected chip counts as a filled button: show selection with a border instead.
 - If an existing palette cannot reach 3:1 between brand and spark, do not change the palette for that. Report it as `weak-pair` and make sure the filled-button cue is there. With that cue in place the page still passes: the finding stays in the report and needs no fix.
 
 **L2. No fourth color.** Outside the three roles only these are allowed:
@@ -98,6 +100,8 @@ Browser defaults count too: an unstyled link is blue, then purple. Give links a 
 - No spark on sentences, on secondary links or buttons, or as a section background.
 - The primary action sits in the flow of the content and looks like a button. A colored box set apart from the content, a strip across the top or a block in a side rail reads as an advertisement, and people skip those. Report it as `misplaced-spark`.
 - A screen with no primary action may have zero spark. That is correct.
+- A fixed bar that only appears after the main button has scrolled away (a sticky buy bar on mobile) counts as its own screen. Buttons that a script adds in another state (a result, an error) are counted in that state, not together with the default one.
+- When the first screen shows the action only as a text link or a label, filling it with the spark is the fix, and you may add the padding it needs to read as a button. That is the one layout change allowed in audit mode. Say that you did it.
 - Hover, focus and text-selection styles do not count toward the budget. They still must pass L4.
 
 **L4. Contrast (WCAG 2.x AA).**
