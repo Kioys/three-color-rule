@@ -64,6 +64,11 @@ Go in this order:
 3. **If one hue is left, it is the brand and the spark is missing**, even when that hue is on the button. One color cannot say "this is us" and "click here" at once. The fix gives the button to a new spark, and gives the brand a visible job if the button was its only one (logo, links, a heading or a band).
 4. If two hues are left, the spark is the rarer, brighter one that sits on the action. The other is the brand.
 
+**When brand guidelines say otherwise, the guidelines win.** Some brands are neutral on purpose: black and white are the identity, and one hue is defined as a rare accent ("a dot, a line, an icon"). Then:
+- The neutrals are base and brand together. The one hue is already the accent. Do not call it the brand, and do not make "add a new color" your first finding.
+- Check whether the guidelines allow that accent on the action. If they do and the label passes L4, the accent is the spark. If they forbid it, or the label cannot pass, say so and give the user the choice: keep the action neutral and make it the only filled button on its screen (L1b), or add one new spark. Adding a color to written guidelines is the user's decision. Put it last in "Smallest fix" and mark it optional.
+- An official red accent is allowed. The "no red spark" rule is for colors you choose, not for a brand's own red. When red is both identity and error state, report the overlap once, without a fix, and check that errors also carry a non-color cue (an icon or a text message).
+
 ## The limits
 
 **L1. Three roles.** Every color on the page belongs to base, brand or spark. Shades of one hue count as the same color (a hover shade, a darker spark for text, a dark brand band).

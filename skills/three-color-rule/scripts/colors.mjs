@@ -258,6 +258,7 @@ function readFile(file, state) {
   // Colors written outside CSS: SVG attributes, JS objects, Tailwind arbitrary values.
   const lines = text.split('\n');
   lines.forEach((ln, idx) => {
+    state.lines.push({ file: rel, line: idx + 1, text: ln });
     const cleaned = ln.replace(/href\s*=\s*["']#[^"']*["']/gi, '').replace(/url\(\s*#[^)]*\)/gi, '');
     for (const f of findColors(cleaned, false).colors) {
       state.loose.push({ file: rel, line: idx + 1, c: f.c, raw: f.raw });
@@ -279,6 +280,7 @@ function readFile(file, state) {
 const ROOT_SEL = /^((:root|html|body|\*|:host)\s*,?\s*)+$/;
 
 function scopeOf(decl) {
+  if (decl.selector === '(no selector)' && decl.at.some((a) => /^@theme\b/.test(a))) return 'default'; // Tailwind v4 @theme
   const scheme = decl.at.find((a) => /prefers-color-scheme/.test(a));
   const root = ROOT_SEL.test(decl.selector);
   if (scheme && root) return scheme.replace(/\s+/g, ' ');
@@ -375,7 +377,7 @@ function groupColors(entries) {
 // ---------- analysis ----------
 
 function analyze(files) {
-  const state = { decls: [], loose: [], tailwind: [], markupVars: [], rules: { n: 0 } };
+  const state = { decls: [], loose: [], tailwind: [], markupVars: [], lines: [], rules: { n: 0 } };
   for (const f of files) readFile(f, state);
 
   const tokens = new Map();
@@ -426,6 +428,22 @@ function analyze(files) {
     }
     if (theme === 'default') {
       for (const l of state.loose) add(l.c, { file: l.file, line: l.line, selector: '(outside CSS)', prop: l.raw, via: '' });
+      for (const name of tokens.keys()) {
+        if (!name.startsWith('--color-')) continue;
+        const def = lookup(name, 'default', ':root');
+        const c = def ? parseOne(resolve(def.value, 'default', ':root', null, null)) : null;
+        const short = name.slice(8).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        const re = new RegExp('(?<![\\w-])(?:[a-z0-9-]+:)*(?:bg|text|border|ring|fill|stroke|from|via|to|outline|decoration|divide|shadow|accent|caret|placeholder)-' + short + '(?:/\\d+)?(?![\\w-])', 'g');
+        for (const l of state.lines) {
+          let m;
+          while ((m = re.exec(l.text))) {
+            const use = { file: l.file, line: l.line, selector: '(Tailwind class)', prop: m[0] };
+            if (!tokenUses.has(name)) tokenUses.set(name, []);
+            tokenUses.get(name).push(use);
+            if (c) add(c, { ...use, via: name });
+          }
+        }
+      }
       for (const v of state.markupVars) {
         const use = { file: v.file, line: v.line, selector: '(markup attribute)', prop: 'var(' + v.name + ')' };
         if (!tokenUses.has(v.name)) tokenUses.set(v.name, []);
